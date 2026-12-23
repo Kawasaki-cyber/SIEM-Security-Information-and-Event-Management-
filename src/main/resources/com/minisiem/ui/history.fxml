@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.minisiem.ui.HistoryController" spacing="12">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Historique des analyses sandbox" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="dateCol" text="Date" prefWidth="140"/>
+            <TableColumn fx:id="fileCol" text="Fichier" prefWidth="160"/>
+            <TableColumn fx:id="statusCol" text="Statut" prefWidth="70"/>
+            <TableColumn fx:id="readCol" text="Lues" prefWidth="60"/>
+            <TableColumn fx:id="rejectedCol" text="Rejetées" prefWidth="70"/>
+            <TableColumn fx:id="durationCol" text="Durée (ms)" prefWidth="80"/>
+            <TableColumn fx:id="userCol" text="Utilisateur" prefWidth="90"/>
+            <TableColumn fx:id="shaCol" text="SHA-256" prefWidth="110"/>
+        </columns>
+    </TableView>
+    <Label fx:id="infoLabel"/>
+    <Button fx:id="backButton" text="Retour" onAction="#onBack"/>
+</VBox>

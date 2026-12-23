@@ -1,0 +1,65 @@
+CREATE DATABASE IF NOT EXISTS minisiem CHARACTER SET utf8mb4;
+USE minisiem;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('ADMINISTRATEUR','ANALYSTE') NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS logs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  timestamp DATETIME,
+  source_ip VARCHAR(45),
+  dest_port INT,
+  username VARCHAR(100),
+  event_type VARCHAR(30) NOT NULL,
+  url TEXT,
+  status_code INT,
+  raw_line TEXT NOT NULL,
+  INDEX idx_logs_ip (source_ip)
+);
+CREATE TABLE IF NOT EXISTS rules (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  type VARCHAR(30) NOT NULL UNIQUE,
+  parameters VARCHAR(500),
+  enabled BOOLEAN NOT NULL DEFAULT TRUE
+);
+CREATE TABLE IF NOT EXISTS alerts (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  log_id BIGINT NOT NULL,
+  rule_id INT NOT NULL,
+  severity ENUM('MOYENNE','HAUTE','CRITIQUE') NOT NULL,
+  source_ip VARCHAR(45),
+  description VARCHAR(500),
+  detected_at DATETIME NOT NULL,
+  FOREIGN KEY (log_id) REFERENCES logs(id),
+  FOREIGN KEY (rule_id) REFERENCES rules(id)
+);
+CREATE TABLE IF NOT EXISTS blacklist (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  ip_address VARCHAR(45) NOT NULL UNIQUE,
+  reason VARCHAR(255),
+  added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS sandbox_runs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  file_name VARCHAR(255) NOT NULL,
+  sha256 CHAR(64) NOT NULL,
+  status ENUM('EN_COURS','SUCCES','ECHEC') NOT NULL,
+  lines_read INT NOT NULL DEFAULT 0,
+  lines_rejected INT NOT NULL DEFAULT 0,
+  duration_ms BIGINT,
+  started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  user_id INT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+INSERT IGNORE INTO rules (name, type, parameters) VALUES
+ ('Force brute','BRUTE_FORCE','max=5;minutes=2'),
+ ('Injection SQL','SQL_INJECTION',NULL),
+ ('XSS','XSS',NULL),
+ ('Scan de ports','PORT_SCAN','ports=20;seconds=10'),
+ ('Liste noire','BLACKLIST',NULL);

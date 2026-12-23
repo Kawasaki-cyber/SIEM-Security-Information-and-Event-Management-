@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.minisiem.ui.LoginController"
+      alignment="CENTER" spacing="14" maxWidth="320">
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label text="Mini-SIEM" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+    <Label text="Connexion"/>
+
+    <TextField fx:id="usernameField" promptText="Nom d'utilisateur" maxWidth="260"/>
+    <PasswordField fx:id="passwordField" promptText="Mot de passe" maxWidth="260" onAction="#onLogin"/>
+    <Button fx:id="loginButton" text="Se connecter" defaultButton="true" onAction="#onLogin" prefWidth="260"/>
+    <Label fx:id="errorLabel" style="-fx-text-fill: #c0392b;" wrapText="true"/>
+</VBox>

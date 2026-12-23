@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.minisiem.ui.DashboardController"
+      alignment="CENTER" spacing="14">
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <Label fx:id="welcomeLabel" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <Label fx:id="roleLabel"/>
+    <Label text="(Le tableau de bord des alertes viendra ici)"/>
+    <Button fx:id="importButton" text="Importer un fichier de logs" onAction="#onImport" prefWidth="240"/>
+    <Button fx:id="historyButton" text="Historique des analyses sandbox" onAction="#onHistory" prefWidth="240"/>
+    <Button fx:id="usersButton" text="Gérer les utilisateurs" prefWidth="240"/>
+    <Button fx:id="logoutButton" text="Se déconnecter" onAction="#onLogout" prefWidth="240"/>
+</VBox>

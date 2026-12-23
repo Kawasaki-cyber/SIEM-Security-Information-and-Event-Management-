@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.minisiem.ui.ImportController"
+      alignment="CENTER" spacing="14">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="Importer un fichier de logs" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <Label text="Le fichier est analysé dans la sandbox avant toute utilisation." wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Type de logs :"/>
+        <ChoiceBox fx:id="typeBox"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="chooseButton" text="Choisir un fichier..." onAction="#onChoose"/>
+        <Label fx:id="fileLabel" text="Aucun fichier choisi"/>
+    </HBox>
+
+    <Button fx:id="analyzeButton" text="Analyser dans la sandbox" onAction="#onAnalyze" prefWidth="240"/>
+    <ProgressBar fx:id="progress" progress="-1" prefWidth="240"/>
+    <Label fx:id="resultLabel" wrapText="true" maxWidth="640"/>
+    <Button fx:id="backButton" text="Retour" onAction="#onBack"/>
+</VBox>
